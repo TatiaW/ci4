@@ -324,9 +324,18 @@
                     <td><?= $nom++; ?></td>
                     <td><?= $dt['kode_jur'] ?></td>
                     <td><?= $dt['jurusan'] ?></td>
-                    <td>
-                    <button class="btn btn-sm btn-warning"><i class="fa fa-edit nav-icon" title="edit"></i></button>
-                    <button class="btn btn-sm btn-danger"><i class="fa fa-trash nav-icon" title="hapus"></i></button>
+                    <td class="text-center">
+                        <button class="btn btn-sm btn-warning edit-data" data-toggle="modal" 
+                            data-target="#modal-editjurusan" 
+                            data-kode_jur="<?= $dt['kode_jur'] ?>" data-jurusan="<?= $dt['jurusan'] ?>">
+                            <i class="fa fa-edit"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-danger hapus-data" data-toggle="modal" 
+                            data-target="#modal-hapusjurusan" 
+                            data-kode_jur="<?= $dt['kode_jur'] ?>">
+                            <i class="fa fa-trash"></i>
+                        </button>
                     </td>
                     </tr>
                     <?php } ?>   
@@ -343,6 +352,8 @@
   </div>
   <!-- /.content-wrapper -->
 
+
+   <!-- /.Modal Insert -->
   <div class="modal fade" id="modal-jurusan">
         <div class="modal-dialog">
           <div class="modal-content">
@@ -391,6 +402,73 @@
     <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong> All rights reserved.
   </footer>
 
+  <!-- /.Modal Update -->
+  <div class="modal fade" id="modal-editjurusan">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Edit Data Jurusan</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <?= form_open('/updatedatajurusan') ?>
+            <div class="modal-body">
+                <div class="form-group row">
+                    <label for="inputkode" class="col-sm-4 col-form-label">Kode Jurusan</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" id="kode_jur" name="kode_jur" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label for="inputjurusan" class="col-sm-4 col-form-label">Nama Jurusan</label>
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" id="jurusan" name="jurusan" placeholder="Nama Jurusan">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-warning"><i class="fa fa-save"></i> Update</button>
+            </div>
+            <?= form_close() ?>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modal-hapusjurusan">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Hapus Data Jurusan</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <?= form_open('/hapusdatajurusan') ?>
+      <div class="modal-body">
+        <input type="hidden" class="form-control" id="kode_jurx" name="kode_jur" readonly>
+        <p>Apakah Anda Yakin Ingin Menghapus Data Jurusan Ini?</p>
+      </div>
+
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-danger"><i class="fa fa-trash"></i> Hapus</button>
+      </div>
+      <?= form_close() ?>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal-dialog Hapus Jurusan -->
+
   <!-- Control Sidebar -->
   <aside class="control-sidebar control-sidebar-dark">
     <!-- Control sidebar content goes here -->
@@ -406,4 +484,18 @@
 <!-- AdminLTE App -->
 <script src="<?= base_url() ?>assets/dist/js/adminlte.min.js"></script>
 </body>
+
+<script>
+    $(document).on("click", ".edit-data", function() {
+        var Kode = $(this).data('kode_jur');
+        var Jur = $(this).data('jurusan');
+        $(".modal-body #kode_jur").val(Kode);
+        $(".modal-body #jurusan").val(Jur);
+    });
+
+    $(document).on("click", ".hapus-data", function() {
+        var Kode = $(this).data('kode_jur');
+        $(".modal-body #kode_jurx").val(Kode);
+    });
+</script>
 </html>

@@ -11,6 +11,8 @@ $routes->get('/propinsi', 'Home::propinsi');
 
 $routes->get('/jurusan', 'ControllerJurusan::index');
 $routes->post('/simpanjurusan', 'ControllerJurusan::simpandata');
+$routes->post('/updatedatajurusan', 'ControllerJurusan::updatedata');
+$routes->post('/hapusdatajurusan', 'ControllerJurusan::hapusdata');
 
 $routes->get('/prodi', 'ControllerProdi::index');
 $routes->get('/simpanprodi', 'ControllerProdi::simpandata');

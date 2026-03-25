@@ -47,4 +47,54 @@ class ControllerJurusan extends BaseController
         }
         return redirect()->to(base_url('/jurusan'));
     }
+
+    public function updatedata(){
+    $kodeJurusan = $this->request->getVar('kode_jur');
+    $data = [
+        'jurusan' => $this->request->getVar('jurusan')
+    ];
+    $rules = [
+        'jurusan' => 'required'
+    ];
+    $data1 = $this->request->getPost(array_keys($rules));
+    if (!$this->validateData($data1, $rules)) {
+        return redirect()->to(base_url('/jurusan'))->withInput()
+            ->with('errors', $this->validator->getErrors());
+    }
+
+    $modelJurusan = new JurusanModel();
+    $update = $modelJurusan->update($kodeJurusan, $data);
+
+    if ($update) {
+        $this->session->setFlashdata('pesan', '<div class="alert alert-success text-center"><h3>Update Data Jurusan Sukses!</h3></div>');
+    } else {
+        $this->session->setFlashdata('pesan', '<div class="alert alert-danger text-center"><h3>Update Data Jurusan Gagal!</h3></div>');
+    }
+
+    return redirect()->to(base_url('/jurusan'));
+}
+
+    public function hapusdata(){
+    $kodejur = $this->request->getVar('kode_jur');
+
+    if(empty($kodejur)){
+        $this->session->setFlashdata('pesan', '<div class="alert alert-danger text-center">
+            <h3>Kode Jurusan tidak ditemukan!</h3></div>');
+        return redirect()->to(base_url('jurusan'));
+    }
+
+    $modelJurusan = new JurusanModel();
+    $hapus = $modelJurusan->delete($kodejur);
+    
+    if($hapus){
+        $this->session->setFlashdata('pesan', '<div class="alert alert-success text-center">
+            <h3>Hapus Data Jurusan Sukses!</h3></div>');
+    } else {
+        $this->session->setFlashdata('pesan', '<div class="alert alert-danger text-center">
+            <h3>Hapus Data Jurusan Gagal!</h3></div>');
+    }
+    
+    return redirect()->to(base_url('jurusan'));
+}
+
 }
